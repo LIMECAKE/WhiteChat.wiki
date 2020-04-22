@@ -1,0 +1,702 @@
+Node.js Server API Architecture
+
+USER MANAGEMENT
+
+login
+
+
+
+event name
+
+login
+
+
+
+input value
+
+(string) requestID
+
+the string value of id user requested to login
+
+(string) requestPW
+
+the string value of pw user requested to login (AES encoded)
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of login attempts
+
+0 : success 1 : user not exists 2 : user is banned 3 : password error 4 : unknown error
+
+(int) num
+
+user number value (DB index value)
+
+(string) id
+
+user id
+
+(int) rank
+
+user rank value
+
+(string) nickname
+
+user nickname
+
+(string) thumbnail
+
+user thumbnail image url
+
+(int) cash
+
+user cash value
+
+(string) created
+
+
+
+(JSON ARRAY) rooms
+
+user participating rooms as JSON ARRAY
+
+(int) room_num : room number
+
+(string) room_name : room name
+
+(JSON ARRAY) socials
+
+JSON ARRAY of users who have social relations with current user
+
+(int) user_num : user number
+
+(string) user_nickname : user nickname
+
+(string) user_thumbnail : user thumbnail image url
+
+(int) user_relation : relation type with current user(0:blocked, 1:friend, 2:favorite)
+
+(string) error
+
+error description if unknown error thrown
+
+(string) key
+
+session key needed to ensure true user request
+
+________________________________________
+
+register
+
+
+
+event name
+
+register
+
+
+
+input value
+
+(string) requestID
+
+the string value of id user requested to register
+
+(string) requestPW
+
+the string value of pw user requested to register (AES encoded)
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of register attempt
+
+0 : success 1 : ID is already exists 2 : unknown error
+
+(string) error
+
+error description if unknown error thrown
+
+________________________________________
+
+withdraw
+
+
+
+event name
+
+withdraw
+
+
+
+input value
+
+(string) confirmPW
+
+the password value of user requested to withdraw (AES encoded)
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of withdraw attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+________________________________________
+
+refresh socials, rooms
+
+
+
+event name
+
+refresh
+
+
+
+input value
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+(JSON ARRAY) rooms
+
+JSON ARRAY of participating rooms list
+
+(int) room_num : room number
+
+(string) room_name : room name
+
+(JSON ARRAY) socials
+
+JSON ARRAY of users who have social relations with current user
+
+(int) user_num : user number
+
+(string) user_nickname : user nickname
+
+(string) user_thumbnail : user thumbnail image url
+
+(int) user_relation : relation type with current user(0:blocked, 1:friend, 2:favorite)
+
+________________________________________
+
+SOCIAL MANAGEMENT
+
+relation management
+
+
+
+event name
+
+relation
+
+
+
+input value
+
+(int) targetNUM
+
+target user index number
+
+(int) relation
+
+relation type
+
+0 : remove relation with target 1 : make friend with target
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+(int) targetNUM
+
+target user index number
+
+(int) relation
+
+relation type
+
+________________________________________
+
+ROOM MANAGEMENT
+
+create room
+
+
+
+event name
+
+create
+
+
+
+input value
+
+(string) name
+
+room title
+
+(string) password
+
+room password
+
+(int) target
+
+base participating target (can be null)
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+________________________________________
+
+join room
+
+
+
+event name
+
+join
+
+
+
+input value
+
+(int) room
+
+room number
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+________________________________________
+
+leave room
+
+
+
+event name
+
+leave
+
+
+
+input value
+
+(int) room
+
+leaving room number
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+________________________________________
+
+send message (in live)
+
+
+
+event name
+
+send
+
+
+
+input value
+
+(int) room
+
+room number of sending message target
+
+(string) message
+
+message string
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+________________________________________
+
+receive message (in live)
+
+
+
+event name
+
+receive
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(int) room
+
+room index of received message
+
+(JSONObject) message
+
+received message
+
+(string) error
+
+error description if unknown error thrown
+
+________________________________________
+
+retrieve data of selected room
+
+
+
+event name
+
+retrieve
+
+
+
+input value
+
+(int) room
+
+room number of retrieving messages
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) room
+
+room number of retrieving data
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+(JSON ARRAY) messages
+
+JSON ARRAY of room message list
+
+(int) message_num : message number
+
+(string) message_content : message content
+
+(JSON ARRAY) participants
+
+JSON ARRAY of room participant user list
+
+(int) user_index : user index
+
+(string) user_nickname : user nickname
+
+________________________________________
+
+retrieve basics of selected room
+
+
+
+event name
+
+retrieve_basics
+
+
+
+input value
+
+(int) room
+
+room number of retrieving messages
+
+(string) key
+
+session key needed to ensure true user request
+
+
+
+output value
+
+result is JSON set
+
+(int) room
+
+room number of retrieving messages
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
+(JSONObject) last_message
+
+last stored message of selected room
+
+(int) participant_count
+
+room participant count
+
+________________________________________
+
+enter room (to track live notice)
+
+
+
+event name
+
+enter
+
+
+
+input value
+
+(int) room
+
+room number of retrieving messages
+
+(string) key
+
+session key needed to ensure true user request
+
+________________________________________
+
+exit room (to stop live notice)
+
+
+
+event name
+
+exit
+
+
+
+input value
+
+(int) room
+
+room number of retrieving messages
+
+(string) key
+
+session key needed to ensure true user request
+
+________________________________________
+
+SERVICE MANAGEMENT
+
+register FCM client key
+
+
+
+event name
+
+clientKey
+
+
+
+input value
+
+(string) <FCM client Key>
+
+
+
+output value
+
+result is JSON set
+
+(int) result
+
+the result of withdraw attempt
+
+0 : success 1 : failed 2 : unknown error
+
+(string) message
+
+message of relation attempt fail reason
+
+(string) error
+
+error description if unknown error thrown
+
